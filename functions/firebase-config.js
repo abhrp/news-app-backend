@@ -7,7 +7,7 @@ admin.initializeApp({
     projectId: functions.config().project.id,
     clientEmail: functions.config().client.email,
   }),
-  databaseURL: "https://[your_project_id].firebaseio.com",
+  databaseURL: `https://${process.env.PROJECT_ID}.firebaseio.com`,
 });
 
 const db = admin.firestore();

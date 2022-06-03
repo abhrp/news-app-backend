@@ -1,8 +1,13 @@
 const functions = require("firebase-functions");
 const express = require("express");
+const validator = require("./security/validator");
 
 const app = express();
 
-app.get("/", (req, res) => res.status(200).send("Hey there!"));
+app.all("/*", validator.checkApiKey);
 
-exports.appGet = functions.https.onRequest(app);
+app.get("/query", (req, res) => {
+  res.json({result: "Success"});
+});
+
+exports.api = functions.https.onRequest(app);
