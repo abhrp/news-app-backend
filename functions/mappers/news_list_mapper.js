@@ -8,13 +8,19 @@ const mapNewsList = (data) => {
   response.items = [];
 
   data.response.results.forEach(function(item) {
+    let thumbnail = "";
+    if (item.fields && item.fields.thumbnail) {
+      thumbnail = item.fields.thumbnail;
+    }
     response.items.push(
         {
           id: item.id,
           type: item.type,
-          publicationDate: item.publicationDate,
+          publicationDate: item.webPublicationDate,
           title: item.webTitle,
           url: item.webUrl,
+          imageUrl: thumbnail,
+          sectionName: item.sectionName,
         }
     );
   });

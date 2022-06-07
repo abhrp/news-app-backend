@@ -4,9 +4,11 @@ const config = require("./constants");
 const NewsMapper = require("../mappers/news_list_mapper");
 
 const getNewsFromExternalSite = (success, failure, always) => {
-  axios.get(config.NETWORK.BASE_URL, {
+  axios.get(config.NETWORK.BASE_URL + config.NETWORK.SEARCH_API, {
     params: {
       "api-key": config.NETWORK.EXTERNAL_API_KEY,
+      "show-fields": "thumbnail",
+      "page-size": 15,
     },
   })
       .then(function(response) {
