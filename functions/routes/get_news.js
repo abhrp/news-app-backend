@@ -9,7 +9,7 @@ const getNewsFromExternalSite = (success, failure, always) => {
     params: {
       "api-key": config.NETWORK.EXTERNAL_API_KEY,
       "show-fields": "thumbnail",
-      "page-size": 15,
+      "page-size": 50,
     },
   })
       .then(function(response) {
@@ -25,7 +25,7 @@ const getNewsFromExternalSite = (success, failure, always) => {
 
 const getNews = (_, res) => {
   // getNewsFromExternalSite(
-  //     function(_) {
+  //     function(response) {
   //       const mappedResponse = NewsMapper.mapNewsList(response);
   //       res.status(200).json(mappedResponse);
   //     }, function(error) {
