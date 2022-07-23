@@ -1,3 +1,4 @@
+const functions = require("firebase-functions");
 const mcache = require("memory-cache");
 
 const cache = (duration) => {
@@ -6,6 +7,7 @@ const cache = (duration) => {
     const cachedBody = mcache.get(key);
 
     if (cachedBody) {
+      functions.logger.log(`Fetching response from cache for ${key}`);
       res.send(cachedBody);
       return;
     } else {

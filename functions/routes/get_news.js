@@ -2,7 +2,7 @@ const axios = require("axios").default;
 const functions = require("firebase-functions");
 const config = require("./constants");
 const NewsMapper = require("../mappers/news_list_mapper");
-const mockResponse = require("../raw/mock_response.json");
+// const mockResponse = require("../raw/mock_response.json");
 
 const getNewsFromExternalSite = (success, failure, always) => {
   axios.get(config.NETWORK.BASE_URL + config.NETWORK.SEARCH_API, {
