@@ -8,6 +8,7 @@ const validator = require("./security/validator");
 
 // Routes
 const news = require("./routes/get_news");
+const cache = require("./util/cache");
 
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccountKeys),
@@ -15,6 +16,8 @@ admin.initializeApp({
 });
 
 app.use(validator.checkApiKey);
+
+app.use(cache.cache(600));
 
 app.get("/api/news", news.getNews);
 

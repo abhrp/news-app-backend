@@ -24,16 +24,16 @@ const getNewsFromExternalSite = (success, failure, always) => {
 };
 
 const getNews = (_, res) => {
-  // getNewsFromExternalSite(
-  //     function(response) {
-  //       const mappedResponse = NewsMapper.mapNewsList(response);
-  //       res.status(200).json(mappedResponse);
-  //     }, function(error) {
-  //       functions.logger.error(error);
-  //       res.status(400).json({message: error});
-  //     }, function() {}
-  // );
-  res.status(200).json(mockResponse);
+  getNewsFromExternalSite(
+      function(response) {
+        const mappedResponse = NewsMapper.mapNewsList(response);
+        res.status(200).json(mappedResponse);
+      }, function(error) {
+        functions.logger.error(error);
+        res.status(400).json({message: error});
+      }, function() {}
+  );
+  // res.status(200).json(mockResponse);
 };
 
 exports.getNews = getNews;
