@@ -17,7 +17,7 @@ admin.initializeApp({
 
 app.use(validator.checkApiKey);
 
-app.use(cache.cache(600));
+app.use(cache.cache(1800));
 
 app.get("/api/news", news.getNews);
 

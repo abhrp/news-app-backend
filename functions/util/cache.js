@@ -8,7 +8,7 @@ const cache = (duration) => {
 
     if (cachedBody) {
       functions.logger.log(`Fetching response from cache for ${key}`);
-      res.send(cachedBody);
+      res.send(JSON.parse(cachedBody));
       return;
     } else {
       res.sendResponse = res.send;
