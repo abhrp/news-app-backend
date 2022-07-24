@@ -4,12 +4,15 @@ const config = require("./constants");
 const NewsMapper = require("../mappers/news_list_mapper");
 // const mockResponse = require("../raw/mock_response.json");
 
-const getNewsFromExternalSite = (success, failure, always) => {
+const getNewsFromExternalSite = (query, success, failure, always) => {
+  const pageSize = query.pageSize ? query.pageSize : 20;
+  const pageNo = query.pageNo ? query.pageNo : 1;
   axios.get(config.NETWORK.BASE_URL + config.NETWORK.SEARCH_API, {
     params: {
       "api-key": config.NETWORK.EXTERNAL_API_KEY,
       "show-fields": "thumbnail",
-      "page-size": 50,
+      "page-size": pageSize,
+      "page": pageNo,
     },
   })
       .then(function(response) {
@@ -23,8 +26,9 @@ const getNewsFromExternalSite = (success, failure, always) => {
       });
 };
 
-const getNews = (_, res) => {
+const getNews = (req, res) => {
   getNewsFromExternalSite(
+      req.query,
       function(response) {
         const mappedResponse = NewsMapper.mapNewsList(response);
         res.status(200).json(mappedResponse);
