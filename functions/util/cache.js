@@ -3,11 +3,10 @@ const mcache = require("memory-cache");
 
 const cache = (duration) => {
   return (req, res, next) => {
-    const key = "_express_" + req.originalUrl || req.url;
+    // eslint-disable-next-line max-len
+    const key = `_cache_${req.query.pageNo}_${req.query.pageSize}_${req.headers["device-identifier"]}`;
     const cachedBody = mcache.get(key);
-
     if (cachedBody) {
-      functions.logger.log(`Fetching response from cache for ${key}`);
       res.send(JSON.parse(cachedBody));
       return;
     } else {
