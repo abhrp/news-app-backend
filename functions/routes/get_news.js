@@ -7,12 +7,16 @@ const NewsMapper = require("../mappers/news_list_mapper");
 const getNewsFromExternalSite = (query, success, failure, always) => {
   const pageSize = query.pageSize ? query.pageSize : 20;
   const pageNo = query.pageNo ? query.pageNo : 1;
+  const fromDate = query.fromDate;
+  const toDate = query.toDate;
   axios.get(config.NETWORK.BASE_URL + config.NETWORK.SEARCH_API, {
     params: {
       "api-key": config.NETWORK.EXTERNAL_API_KEY,
       "show-fields": "thumbnail",
       "page-size": pageSize,
       "page": pageNo,
+      "from-date": fromDate,
+      "to-date": toDate,
     },
   })
       .then(function(response) {
