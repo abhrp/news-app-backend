@@ -1,5 +1,5 @@
 const functions = require("firebase-functions");
-const config = require("./constants");
+const config = require("../util/constants");
 const NewsMapper = require("../mappers/news_list_mapper");
 const source = require("../source/news_api");
 // const mockResponse = require("../raw/mock_response.json");
@@ -10,9 +10,7 @@ const getNews = (req, res) => {
   const pageNo = query.pageNo ? query.pageNo : 1;
   const fromDate = query.fromDate;
   const toDate = query.toDate;
-  const endpoint = config.NETWORK.BASE_URL + config.NETWORK.SEARCH_API;
   const params = {
-    "api-key": config.NETWORK.EXTERNAL_API_KEY,
     "show-fields": "thumbnail",
     "page-size": pageSize,
     "page": pageNo,
@@ -20,7 +18,7 @@ const getNews = (req, res) => {
     "to-date": toDate,
   };
   source.getNewsDataFromExternalSite(
-      endpoint,
+      config.NETWORK.SEARCH_API,
       params,
       function(response) {
         const mappedResponse = NewsMapper.mapNewsList(response);
