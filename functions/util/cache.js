@@ -1,10 +1,9 @@
-const functions = require("firebase-functions");
 const mcache = require("memory-cache");
 
 const cache = (duration) => {
   return (req, res, next) => {
     // eslint-disable-next-line max-len
-    const key = `_cache_${req.query.pageNo}_${req.query.pageSize}_${req.headers["device-identifier"]}`;
+    const key = `_cache_${req.path}_${req.query.pageNo}_${req.query.pageSize}_${req.headers["device-identifier"]}`;
     const cachedBody = mcache.get(key);
     if (cachedBody) {
       res.send(JSON.parse(cachedBody));

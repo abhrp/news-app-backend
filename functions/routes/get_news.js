@@ -24,8 +24,8 @@ const getNews = (req, res) => {
         const mappedResponse = NewsMapper.mapNewsList(response);
         res.status(200).json(mappedResponse);
       }, function(error) {
-        functions.logger.error(error);
-        res.status(400).json({message: error});
+        functions.logger.error(error.message);
+        res.status(400).json({message: config.NETWORK.FEED_ERROR});
       }, function() {}
   );
   // res.status(200).json(mockResponse);

@@ -8,6 +8,7 @@ const validator = require("./security/validator");
 
 // Routes
 const news = require("./routes/get_news");
+const article = require("./routes/get_article");
 const cache = require("./util/cache");
 
 admin.initializeApp({
@@ -20,5 +21,6 @@ app.use(validator.checkApiKey);
 app.use(cache.cache(1800));
 
 app.get("/api/news", news.getNews);
+app.get("/api/article/*", article.getArticle);
 
 exports.today = functions.https.onRequest(app);
