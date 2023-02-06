@@ -1,3 +1,5 @@
+const uuid = require("../util/uuid");
+
 const mapNewsList = (data) => {
   const response = {};
   response.total = data.response.total;
@@ -14,6 +16,7 @@ const mapNewsList = (data) => {
     }
     response.items.push(
         {
+          itemId: uuid.getUUID(),
           id: item.id,
           type: item.type,
           publicationDate: item.webPublicationDate,
