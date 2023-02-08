@@ -7,7 +7,7 @@ const getArticle = (req, res) => {
   const path = req.path.split("/").slice(3).join("/");
   const params = {
     // eslint-disable-next-line max-len
-    "show-fields": "headline,standfirst,byline,main,body,thumbnail,lastModified,publication",
+    "show-fields": "headline,standfirst,byline,main,bodyText,body,thumbnail,lastModified,publication",
   };
   source.getNewsDataFromExternalSite(
       path,

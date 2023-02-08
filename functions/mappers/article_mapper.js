@@ -10,6 +10,7 @@ const mapArticle = (data) => {
   response.subtitle = content.fields.standfirst;
   response.byline = content.fields.byline;
   response.body = content.fields.body;
+  response.bodyText = content.fields.bodyText;
   response.lastModified = content.fields.lastModified;
   response.publication = content.fields.publication;
   response.imageUrl = content.fields.thumbnail;
