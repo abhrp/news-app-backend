@@ -23,7 +23,7 @@ functions/
   mappers/              Map external API payloads to this API's response shape
   security/validator.js API-key middleware (SHA-512 + timingSafeEqual against NEWS_APP_API_KEY)
   util/cache.js         In-memory response cache middleware (memory-cache), keyed on path,
-                        pageNo, pageSize and the `device-identifier` header
+                        all query params except api_key (sorted), and the `device-identifier` header
   util/constants.js     Network config and error strings (reads env vars)
   util/uuid.js          uuid v4 wrapper (each news item gets a fresh `itemId`)
   raw/mock_response.json  Sample external API response for local testing
@@ -71,7 +71,7 @@ There is no test suite (`firebase-functions-test` is installed but unused).
 - Express 5: wildcard routes need a name (`/api/article/*path`, not `/api/article/*`). The article handler
   derives the upstream path from `req.path.split("/").slice(3)`, so keep the `/api/article/` prefix in sync.
 - `uuid` v14 is ESM-only; `require("uuid")` works because Node ≥22.12 supports `require(esm)`.
-- The cache is per-instance memory and keyed only on the fields listed above; new query params that change
-  the response (e.g. `fromDate`/`toDate`) must be added to the key or responses will be served stale/wrong.
+- The cache is per-instance memory (not shared across instances) with a 30-minute TTL. Its key covers every
+  query param, so new params need no cache changes. Only 2xx responses are cached.
 - Errors from upstream are logged with `functions.logger.error` and returned to the client as 400 with a
   generic message from `util/constants.js`.
