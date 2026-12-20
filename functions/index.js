@@ -1,6 +1,5 @@
-const functions = require("firebase-functions");
-const admin = require("firebase-admin");
-const serviceAccountKeys = require("./firebase-service-account-keys.json");
+const functions = require("firebase-functions/v1");
+const {initializeApp} = require("firebase-admin/app");
 
 const express = require("express");
 const app = express();
@@ -11,8 +10,9 @@ const news = require("./routes/get_news");
 const article = require("./routes/get_article");
 const cache = require("./util/cache");
 
-admin.initializeApp({
-  credential: admin.credential.cert(serviceAccountKeys),
+// Uses Application Default Credentials: the runtime service account when
+// deployed, and the emulator's credentials locally.
+initializeApp({
   databaseURL: `https://${process.env.NEWS_APP_PROJECT_ID}.firebaseio.com`,
 });
 
@@ -21,6 +21,6 @@ app.use(validator.checkApiKey);
 app.use(cache.cache(1800));
 
 app.get("/api/news", news.getNews);
-app.get("/api/article/*", article.getArticle);
+app.get("/api/article/*path", article.getArticle);
 
 exports.today = functions.https.onRequest(app);

@@ -17,4 +17,4 @@ const getNewsDataFromExternalSite =
       });
 };
 
-exports.getNewsDataFromExternalSite = getNewsDataFromExternalSite
+exports.getNewsDataFromExternalSite = getNewsDataFromExternalSite;

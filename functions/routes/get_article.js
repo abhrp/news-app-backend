@@ -1,4 +1,4 @@
-const functions = require("firebase-functions");
+const functions = require("firebase-functions/v1");
 const source = require("../source/news_api");
 const ArticleMapper = require("../mappers/article_mapper");
 const config = require("../util/constants");
@@ -18,7 +18,7 @@ const getArticle = (req, res) => {
       }, function(error) {
         functions.logger.error(error.message);
         res.status(400).json({message: config.NETWORK.ARTICLE_ERROR});
-      }, function() {}
+      }, function() {},
   );
 };
 

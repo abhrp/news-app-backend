@@ -24,7 +24,7 @@ const mapNewsList = (data) => {
           url: item.webUrl,
           imageUrl: thumbnail,
           sectionName: item.sectionName,
-        }
+        },
     );
   });
 
