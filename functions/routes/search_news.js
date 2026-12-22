@@ -2,6 +2,7 @@ const functions = require("firebase-functions/v1");
 const config = require("../util/constants");
 const NewsMapper = require("../mappers/news_list_mapper");
 const source = require("../source/news_api");
+const {buildFeedParams} = require("../util/feed_query");
 
 const MIN_SEARCH_LENGTH = 3;
 
@@ -17,14 +18,7 @@ const searchNews = (req, res) => {
     res.status(400).json({message: config.NETWORK.SEARCH_QUERY_TOO_SHORT});
     return;
   }
-  const params = {
-    "q": searchTerm,
-    "show-fields": "thumbnail",
-    "page-size": query.pageSize ? query.pageSize : 20,
-    "page": query.pageNo ? query.pageNo : 1,
-    "from-date": query.fromDate,
-    "to-date": query.toDate,
-  };
+  const params = {...buildFeedParams(query), "q": searchTerm};
   source.getNewsDataFromExternalSite(
       config.NETWORK.SEARCH_API,
       params,

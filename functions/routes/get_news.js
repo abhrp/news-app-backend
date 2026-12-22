@@ -2,21 +2,11 @@ const functions = require("firebase-functions/v1");
 const config = require("../util/constants");
 const NewsMapper = require("../mappers/news_list_mapper");
 const source = require("../source/news_api");
+const {buildFeedParams} = require("../util/feed_query");
 // const mockResponse = require("../raw/mock_response.json");
 
 const getNews = (req, res) => {
-  const query = req.query;
-  const pageSize = query.pageSize ? query.pageSize : 20;
-  const pageNo = query.pageNo ? query.pageNo : 1;
-  const fromDate = query.fromDate;
-  const toDate = query.toDate;
-  const params = {
-    "show-fields": "thumbnail",
-    "page-size": pageSize,
-    "page": pageNo,
-    "from-date": fromDate,
-    "to-date": toDate,
-  };
+  const params = buildFeedParams(req.query);
   source.getNewsDataFromExternalSite(
       config.NETWORK.SEARCH_API,
       params,

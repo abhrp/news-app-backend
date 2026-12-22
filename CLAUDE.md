@@ -19,12 +19,17 @@ unused editor/lint tooling; it is not deployed.
 functions/
   index.js              Express app + `exports.today` (the only deployed function)
   routes/               Request handlers: get_news.js (GET /api/news), get_article.js (GET /api/article/*path)
-                        search_news.js (GET /api/search?q=, min 3 chars; also pageSize, pageNo, fromDate, toDate)
+                        search_news.js (GET /api/search?q=, min 3 chars), get_sections.js (GET /api/sections),
+                        get_top_stories.js (GET /api/top-stories), get_related.js (GET /api/related/*path),
+                        get_location_news.js (GET /api/news/location?city=&country=)
   source/news_api.js    Axios call to the external API (callback-style: success/failure/always)
+  source/place_tags.js  Finds the upstream tag for a place name (lookups cached 24h)
   mappers/              Map external API payloads to this API's response shape
   security/validator.js API-key middleware (SHA-512 + timingSafeEqual against NEWS_APP_API_KEY)
   util/cache.js         In-memory response cache middleware (memory-cache), keyed on path,
-                        all query params except api_key (sorted), and the `device-identifier` header
+                        and all query params except api_key (sorted)
+  util/feed_query.js    Shared feed params (paging, dates, section, orderBy): validation middleware + mapping
+  util/country.js       ISO country code -> upstream name, section and tag prefixes
   util/constants.js     Network config and error strings (reads env vars)
   util/uuid.js          uuid v4 wrapper (each news item gets a fresh `itemId`)
   raw/mock_response.json  Sample external API response for local testing
@@ -71,6 +76,8 @@ There is no test suite (`firebase-functions-test` is installed but unused).
   `admin.credential` / `admin.initializeApp` API.
 - Express 5: wildcard routes need a name (`/api/article/*path`, not `/api/article/*`). The article handler
   derives the upstream path from `req.path.split("/").slice(3)`, so keep the `/api/article/` prefix in sync.
+  Same for `/api/related/`.
+- The upstream key is limited to 500 requests/day and 60/minute. Keep per-client values out of the cache key.
 - `uuid` v14 is ESM-only; `require("uuid")` works because Node ≥22.12 supports `require(esm)`.
 - The cache is per-instance memory (not shared across instances) with a 30-minute TTL. Its key covers every
   query param, so new params need no cache changes. Only 2xx responses are cached.

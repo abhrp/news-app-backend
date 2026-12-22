@@ -8,8 +8,7 @@ const buildKey = (req) => {
       .filter((name) => name !== "api_key")
       .sort()
       .forEach((name) => params.append(name, String(req.query[name])));
-  const device = req.headers["device-identifier"];
-  return `_cache_${req.path}?${params}_${device}`;
+  return `_cache_${req.path}?${params}`;
 };
 
 const cache = (duration) => {
