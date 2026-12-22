@@ -19,6 +19,7 @@ unused editor/lint tooling; it is not deployed.
 functions/
   index.js              Express app + `exports.today` (the only deployed function)
   routes/               Request handlers: get_news.js (GET /api/news), get_article.js (GET /api/article/*path)
+                        search_news.js (GET /api/search?q=, min 3 chars; also pageSize, pageNo, fromDate, toDate)
   source/news_api.js    Axios call to the external API (callback-style: success/failure/always)
   mappers/              Map external API payloads to this API's response shape
   security/validator.js API-key middleware (SHA-512 + timingSafeEqual against NEWS_APP_API_KEY)
