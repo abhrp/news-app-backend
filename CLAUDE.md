@@ -32,14 +32,13 @@ functions/
   util/country.js       ISO country code -> upstream name, section and tag prefixes
   util/constants.js     Network config and error strings (reads env vars)
   util/uuid.js          uuid v4 wrapper (each news item gets a fresh `itemId`)
-  raw/mock_response.json  Sample external API response for local testing
 ```
 
 Request flow: `checkApiKey` → `cache(1800s)` → route → `source.getNewsDataFromExternalSite` → mapper → JSON.
 
 ## Configuration / secrets
 
-Not committed (gitignored): `functions/.env` (loaded automatically by the Firebase CLI on deploy and by the
+Not committed (gitignored; template in `functions/.env.example`): `functions/.env` (loaded automatically by the Firebase CLI on deploy and by the
 emulator). The Admin SDK is initialized with Application Default Credentials (no service-account key file):
 the runtime service account when deployed, the emulator's credentials locally.
 
@@ -77,6 +76,7 @@ There is no test suite (`firebase-functions-test` is installed but unused).
 - Express 5: wildcard routes need a name (`/api/article/*path`, not `/api/article/*`). The article handler
   derives the upstream path from `req.path.split("/").slice(3)`, so keep the `/api/article/` prefix in sync.
   Same for `/api/related/`.
+- `today` is capped with `maxInstances: 5` to limit cost from traffic spikes and abuse.
 - The upstream key is limited to 500 requests/day and 60/minute. Keep per-client values out of the cache key.
 - `uuid` v14 is ESM-only; `require("uuid")` works because Node ≥22.12 supports `require(esm)`.
 - The cache is per-instance memory (not shared across instances) with a 30-minute TTL. Its key covers every

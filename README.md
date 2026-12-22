@@ -326,7 +326,12 @@ cd functions
 npm install
 ```
 
-Create `functions/.env`. It is gitignored; never commit it.
+Create `functions/.env` from the example file and fill in the values. It is gitignored;
+never commit it.
+
+```sh
+cp .env.example .env
+```
 
 | Variable | Description |
 |---|---|

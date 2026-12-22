@@ -34,4 +34,7 @@ app.get("/api/top-stories", topStories.getTopStories);
 app.get("/api/related/*path", related.getRelated);
 app.get("/api/article/*path", article.getArticle);
 
-exports.today = functions.https.onRequest(app);
+// Caps the cost of traffic spikes and abuse.
+exports.today = functions
+    .runWith({maxInstances: 5})
+    .https.onRequest(app);
